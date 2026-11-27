@@ -1,10 +1,10 @@
-// Cotações iniciais em reais
+
 let USD = 5.15;
 let EUR = 6.01;
 let GBP = 7.02;
 let B = 401390.56;
 
-// Elementos do DOM
+
 const form = document.querySelector("form");
 const amount = document.getElementById("amount");
 const currency = document.getElementById("currency");
@@ -12,9 +12,7 @@ const footer = document.querySelector("main footer");
 const h1 = document.getElementById("result");
 const description = document.getElementById("description");
 
-// ========================================================
-// CONFIGURAÇÃO DO GRÁFICO (CHART.JS - TIPO BARRA)
-// ========================================================
+
 const ctx = document.getElementById("realTimeChart").getContext("2d");
 const realTimeChart = new Chart(ctx, {
     type: 'bar',
@@ -22,13 +20,13 @@ const realTimeChart = new Chart(ctx, {
         labels: ['Dólar (USD)', 'Euro (EUR)', 'Libra (GBP)', 'Bitcoin (BTC / 10k)'],
         datasets: [{
             label: 'Cotação Comercial em R$',
-            data: [USD, EUR, GBP, B / 10000], // Divide por 10k para caber na escala visual do gráfico
+            data: [USD, EUR, GBP, B / 10000], 
 
             backgroundColor: [
-                'rgba(54, 162, 235, 0.7)',  // Azul
-                'rgba(30, 181, 68, 0.7)',   // Verde
-                'rgba(219, 86, 213, 0.7)',  // Roxo
-                'rgba(255, 70, 64, 0.7)'    // Vermelho
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(30, 181, 68, 0.7)',  
+                'rgba(219, 86, 213, 0.7)', 
+                'rgba(255, 70, 64, 0.7)' 
             ],
             borderColor: [
                 'rgba(54, 162, 235, 1)',
@@ -48,9 +46,7 @@ const realTimeChart = new Chart(ctx, {
     }
 });
 
-// ========================================================
-// CONEXÃO EM TEMPO REAL VIA WEBSOCKET (BINANCE)
-// ========================================================
+
 
 let cryptoSocket;
 
@@ -104,11 +100,7 @@ async function updateRates() {
 updateRates();
 setInterval(updateRates, 300000);
 
-// ========================================================
-// VALIDAÇÕES E EVENTOS
-// ========================================================
 
-// Manipulando o input para receber apenas números (Sua regex corrigida para não quebrar espaços)
 amount.addEventListener("input", () => {
   amount.value = amount.value.replace(/[^\d,.]/g, "");
   updateConversion();
@@ -116,7 +108,7 @@ amount.addEventListener("input", () => {
 
 currency.addEventListener("change", updateConversion);
 
-// Manipulando o evento de envio do formulário
+
 form.onsubmit = (event) => {
     event.preventDefault();
     updateConversion();
@@ -141,20 +133,19 @@ function updateConversion() {
   convertCurrency(value, price, symbol);
 }
 
-// Função para converter e exibir a moeda
 function convertCurrency(amount, price, symbol) {
   try {
-    // Exibe a moeda selecionada formatada no topo do footer
+   
     description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`; 
 
-    // Realiza o cálculo matemático final
+    
     let total = amount * price;
     let totalFormatado = formatCurrencyBRL(total).replace("R$", "").trim();
 
-    // Exibe o resultado final no h1
+  
     h1.textContent = totalFormatado;
 
-    // Aplica a classe CSS que exibe o footer na tela
+   
     footer.classList.add("show-result");
 
   } catch (error) {
@@ -164,7 +155,7 @@ function convertCurrency(amount, price, symbol) {
   }
 }
 
-// Formata valores numéricos no padrão de moeda Brasileira
+
 function formatCurrencyBRL(value) {
     return Number(value).toLocaleString("pt-BR", {
         style: "currency",
